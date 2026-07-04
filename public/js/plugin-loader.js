@@ -332,7 +332,7 @@ window.HavenPluginLoader = (function () {
 
     // Themes
     if (loadedThemes.size === 0) {
-      themeContainer.innerHTML = '<p class="plugin-empty">No themes found. Drop <code>.theme.css</code> files into the <code>themes/</code> folder.</p>';
+      themeContainer.innerHTML = `<p class="plugin-empty">${t('settings.plugins_section.no_themes')}</p>`;
     } else {
       themeContainer.innerHTML = '';
       for (const [file, t] of loadedThemes) {

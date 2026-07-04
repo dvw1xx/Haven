@@ -1112,7 +1112,7 @@
           <div class="settings-nav-user">
           <div class="settings-nav-item active" data-target="section-language">🗣️ <span data-i18n="settings.nav.language">Language</span></div>
           <div class="settings-nav-item" data-target="section-density">📐 <span data-i18n="settings.nav.layout">Layout</span></div>
-          <div class="settings-nav-item" data-target="section-score-badges">🚢 Score Badges</div>
+          <div class="settings-nav-item" data-target="section-score-badges">🚢 <span data-i18n="settings.nav.score_badges">Score Badges</span></div>
           <div class="settings-nav-item" data-target="section-sounds">🔔 <span data-i18n="settings.nav.sounds">Sounds</span></div>
           <div class="settings-nav-item" data-target="section-push">📲 <span data-i18n="settings.nav.push">Push</span></div>
           <div class="settings-nav-item" data-target="section-password">🔒 <span data-i18n="settings.nav.password">Password</span></div>
@@ -1183,12 +1183,12 @@
 
       <!-- Soundboard Sidebar Setting -->
       <div class="settings-section" id="section-soundboard-mode" style="border-top: 1px solid var(--border-light); padding-top: 14px; margin-top: 8px;">
-        <h5 class="settings-section-title">🎵 Soundboard</h5>
+        <h5 class="settings-section-title">🎵 <span data-i18n="settings.soundboard_section.title">Soundboard</span></h5>
         <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px">
           <input type="checkbox" id="soundboard-sidebar-mode-settings" style="cursor:pointer">
-          Sidebar mode
+          <span data-i18n="settings.soundboard_section.sidebar_mode">Sidebar mode</span>
         </label>
-        <small class="settings-hint" style="margin-top:4px;display:block">Open the soundboard as a pinned sidebar panel instead of a popup.</small>
+        <small class="settings-hint" style="margin-top:4px;display:block" data-i18n="settings.soundboard_section.sidebar_mode_hint">Open the soundboard as a pinned sidebar panel instead of a popup.</small>
       </div>
 
       <!-- Font Size -->
@@ -1216,48 +1216,48 @@
 
       <!-- Emoji Reaction Size -->
       <div class="settings-section" id="section-emoji-size" style="border-top: 1px solid var(--border-light); padding-top: 16px; margin-top: 8px;">
-        <h5 class="settings-section-title">😀 Reaction Size</h5>
+        <h5 class="settings-section-title">😀 <span data-i18n="settings.emoji_size.title">Reaction Size</span></h5>
         <div class="font-size-picker" id="emoji-size-picker">
-          <button type="button" class="density-btn" data-emojisize="small" title="Small reactions">
+          <button type="button" class="density-btn" data-emojisize="small" data-i18n-title="settings.emoji_size.small_hint" title="Small reactions">
             <span class="density-icon" style="font-size:11px">😀</span>
-            <span class="density-label">Small</span>
+            <span class="density-label" data-i18n="settings.emoji_size.small">Small</span>
           </button>
-          <button type="button" class="density-btn active" data-emojisize="normal" title="Normal reactions (default)">
+          <button type="button" class="density-btn active" data-emojisize="normal" data-i18n-title="settings.emoji_size.normal_hint" title="Normal reactions (default)">
             <span class="density-icon" style="font-size:14px">😀</span>
-            <span class="density-label">Normal</span>
+            <span class="density-label" data-i18n="settings.emoji_size.normal">Normal</span>
           </button>
-          <button type="button" class="density-btn" data-emojisize="large" title="Large reactions">
+          <button type="button" class="density-btn" data-emojisize="large" data-i18n-title="settings.emoji_size.large_hint" title="Large reactions">
             <span class="density-icon" style="font-size:18px">😀</span>
-            <span class="density-label">Large</span>
+            <span class="density-label" data-i18n="settings.emoji_size.large">Large</span>
           </button>
-          <button type="button" class="density-btn" data-emojisize="x-large" title="Extra large reactions">
+          <button type="button" class="density-btn" data-emojisize="x-large" data-i18n-title="settings.emoji_size.xl_hint" title="Extra large reactions">
             <span class="density-icon" style="font-size:22px">😀</span>
-            <span class="density-label">XL</span>
+            <span class="density-label" data-i18n="settings.emoji_size.xl">XL</span>
           </button>
         </div>
       </div>
 
       <!-- Role Color Display -->
       <div class="settings-section" id="section-role-display" style="border-top: 1px solid var(--border-light); padding-top: 16px; margin-top: 8px;">
-        <h5 class="settings-section-title">🎨 Role Display</h5>
+        <h5 class="settings-section-title">🎨 <span data-i18n="settings.role_display.title">Role Display</span></h5>
         <div class="density-picker" id="role-display-picker">
-          <button type="button" class="density-btn active" data-roledisplay="colored-name" title="Color the username with the role color">
+          <button type="button" class="density-btn active" data-roledisplay="colored-name" data-i18n-title="settings.role_display.colored_name_hint" title="Color the username with the role color">
             <span class="density-icon" style="color:#5865f2;font-weight:bold">A</span>
-            <span class="density-label">Colored Name</span>
+            <span class="density-label" data-i18n="settings.role_display.colored_name">Colored Name</span>
           </button>
-          <button type="button" class="density-btn" data-roledisplay="dot" title="Show a colored dot next to the name (legacy)">
+          <button type="button" class="density-btn" data-roledisplay="dot" data-i18n-title="settings.role_display.dot_hint" title="Show a colored dot next to the name (legacy)">
             <span class="density-icon">●</span>
-            <span class="density-label">Dot</span>
+            <span class="density-label" data-i18n="settings.role_display.dot">Dot</span>
           </button>
         </div>
-        <small class="settings-hint" style="margin-top:4px;display:block">How role colors are shown next to usernames in chat and the member list.</small>
+        <small class="settings-hint" style="margin-top:4px;display:block" data-i18n="settings.role_display.hint">How role colors are shown next to usernames in chat and the member list.</small>
       </div>
 
       <!-- Toolbar Icon Style -->
       <div class="settings-section" id="section-toolbar-icons" style="border-top: 1px solid var(--border-light); padding-top: 16px; margin-top: 8px;">
-        <h5 class="settings-section-title">🎛️ Toolbar Icons</h5>
+        <h5 class="settings-section-title">🎛️ <span data-i18n="settings.toolbar_section.title">Toolbar Icons</span></h5>
         <div class="density-picker" id="toolbar-icon-picker">
-          <button type="button" class="density-btn active" data-toolbaricons="mono" title="Use sleek monochrome icons in message toolbars">
+          <button type="button" class="density-btn active" data-toolbaricons="mono" data-i18n-title="settings.toolbar_section.mono_hint" title="Use sleek monochrome icons in message toolbars">
             <span class="density-icon" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <circle cx="12" cy="12" r="9"></circle>
@@ -1266,26 +1266,26 @@
                 <circle cx="14.8" cy="10.2" r="1" fill="currentColor" stroke="none"></circle>
               </svg>
             </span>
-            <span class="density-label">Monochrome</span>
+            <span class="density-label" data-i18n="settings.toolbar_section.mono">Monochrome</span>
           </button>
-          <button type="button" class="density-btn" data-toolbaricons="emoji" title="Use colorful emoji icons in message toolbars">
+          <button type="button" class="density-btn" data-toolbaricons="emoji" data-i18n-title="settings.toolbar_section.emoji_hint" title="Use colorful emoji icons in message toolbars">
             <span class="density-icon">😀</span>
-            <span class="density-label">Colorful Emoji</span>
+            <span class="density-label" data-i18n="settings.toolbar_section.emoji">Colorful Emoji</span>
           </button>
         </div>
         <label class="toolbar-slots-row" for="toolbar-visible-slots">
-          <span>Visible toolbar slots before overflow</span>
+          <span data-i18n="settings.toolbar_section.visible_slots">Visible toolbar slots before overflow</span>
           <input type="range" id="toolbar-visible-slots" min="1" max="7" step="1" value="3">
           <span id="toolbar-visible-slots-value" class="toolbar-slots-value">3</span>
         </label>
         <div class="toolbar-order-wrap">
           <div class="toolbar-order-head">
-            <span>Toolbar slot order</span>
-            <button type="button" class="btn-sm" id="toolbar-order-reset-btn">Reset</button>
+            <span data-i18n="settings.toolbar_section.order_label">Toolbar slot order</span>
+            <button type="button" class="btn-sm" id="toolbar-order-reset-btn" data-i18n="settings.toolbar_section.reset">Reset</button>
           </div>
           <div id="toolbar-order-list" class="toolbar-order-list"></div>
         </div>
-        <small class="settings-hint" style="margin-top:4px;display:block">Applies to message and thread hover action bars.</small>
+        <small class="settings-hint" style="margin-top:4px;display:block" data-i18n="settings.toolbar_section.hint">Applies to message and thread hover action bars.</small>
       </div>
 
       <!-- Image Display Mode -->
@@ -1349,42 +1349,42 @@
 
       <!-- Chat Behavior -->
       <div class="settings-section" id="section-chat-behavior" style="border-top: 1px solid var(--border-light); padding-top: 16px; margin-top: 8px;">
-        <h5 class="settings-section-title">💬 Chat</h5>
+        <h5 class="settings-section-title">💬 <span data-i18n="settings.chat_section.title">Chat</span></h5>
         <label class="toggle-row">
-          <span>Up Arrow Edits Last Message</span>
+          <span data-i18n="settings.chat_section.up_arrow_edit">Up Arrow Edits Last Message</span>
           <input type="checkbox" id="up-arrow-edit" checked>
         </label>
-        <small class="settings-hint" style="display:block;margin-bottom:6px">Press the Up arrow key on an empty input to quickly edit your last message.</small>
+        <small class="settings-hint" style="display:block;margin-bottom:6px" data-i18n="settings.chat_section.up_arrow_edit_hint">Press the Up arrow key on an empty input to quickly edit your last message.</small>
         <label class="toggle-row">
-          <span>Open DMs in fullscreen on single click</span>
+          <span data-i18n="settings.chat_section.dm_fullscreen">Open DMs in fullscreen on single click</span>
           <input type="checkbox" id="dm-fullscreen-default">
         </label>
-        <small class="settings-hint" style="display:block;margin-bottom:6px">Single-click a DM to open it in the full pane instead of a floating PiP. Double-click opens the PiP.</small>
+        <small class="settings-hint" style="display:block;margin-bottom:6px" data-i18n="settings.chat_section.dm_fullscreen_hint">Single-click a DM to open it in the full pane instead of a floating PiP. Double-click opens the PiP.</small>
       </div>
 
       <!-- Status Bar -->
       <div class="settings-section" id="section-statusbar" style="border-top: 1px solid var(--border-light); padding-top: 16px; margin-top: 8px;">
-        <h5 class="settings-section-title">📊 Status Bar</h5>
+        <h5 class="settings-section-title">📊 <span data-i18n="settings.statusbar_section.title">Status Bar</span></h5>
         <label class="toggle-row">
-          <span>Show Status Bar</span>
+          <span data-i18n="settings.statusbar_section.show">Show Status Bar</span>
           <input type="checkbox" id="show-status-bar">
         </label>
-        <small class="settings-hint" style="display:block;margin-bottom:6px">Show the status bar at the bottom of the screen with server, ping, channel, and online info.</small>
+        <small class="settings-hint" style="display:block;margin-bottom:6px" data-i18n="settings.statusbar_section.show_hint">Show the status bar at the bottom of the screen with server, ping, channel, and online info.</small>
       </div>
 
       <!-- Game Score Badges -->
       <div class="settings-section" id="section-score-badges" style="border-top: 1px solid var(--border-light); padding-top: 16px; margin-top: 8px;">
-        <h5 class="settings-section-title">🚢 Score Badges</h5>
+        <h5 class="settings-section-title">🚢 <span data-i18n="settings.score_badges_section.title">Score Badges</span></h5>
         <label class="toggle-row">
-          <span>Hide other players' score badges</span>
+          <span data-i18n="settings.score_badges_section.hide_others">Hide other players' score badges</span>
           <input type="checkbox" id="hide-other-scores">
         </label>
-        <small class="settings-hint" style="display:block;margin-bottom:6px">Don't show 🚢 badges next to other users in the member list.</small>
+        <small class="settings-hint" style="display:block;margin-bottom:6px" data-i18n="settings.score_badges_section.hide_others_hint">Don't show 🚢 badges next to other users in the member list.</small>
         <label class="toggle-row">
-          <span>Hide my score badge from this server</span>
+          <span data-i18n="settings.score_badges_section.hide_own">Hide my score badge from this server</span>
           <input type="checkbox" id="hide-own-score">
         </label>
-        <small class="settings-hint" style="display:block;margin-bottom:6px">Other users (and you) won't see your 🚢 badge anywhere on this server, including the leaderboard.</small>
+        <small class="settings-hint" style="display:block;margin-bottom:6px" data-i18n="settings.score_badges_section.hide_own_hint">Other users (and you) won't see your 🚢 badge anywhere on this server, including the leaderboard.</small>
       </div>
 
       <!-- Sounds Section -->
@@ -1395,22 +1395,22 @@
             <span data-i18n="settings.sounds_section.notifications">Notifications</span>
             <input type="checkbox" id="notif-enabled">
           </label>
-          <small class="settings-hint" style="display:block;margin-bottom:6px">General message sounds (off by default). @Mentions, replies, and DMs always notify.</small>
+          <small class="settings-hint" style="display:block;margin-bottom:6px" data-i18n="settings.sounds_section.notifications_hint">General message sounds (off by default). @Mentions, replies, and DMs always notify.</small>
           <label class="toggle-row">
-            <span>Mute this server</span>
+            <span data-i18n="settings.sounds_section.mute_server">Mute this server</span>
             <input type="checkbox" id="notif-server-muted">
           </label>
-          <small class="settings-hint" style="display:block;margin-bottom:6px">Suppress all notifications, sounds, and taskbar badge from this server.</small>
+          <small class="settings-hint" style="display:block;margin-bottom:6px" data-i18n="settings.sounds_section.mute_server_hint">Suppress all notifications, sounds, and taskbar badge from this server.</small>
           <label class="toggle-row">
-            <span>@Mentions</span>
+            <span data-i18n="settings.sounds_section.mentions">@Mentions</span>
             <input type="checkbox" id="notif-mentions-enabled" checked>
           </label>
           <label class="toggle-row">
-            <span>Replies</span>
+            <span data-i18n="settings.sounds_section.replies">Replies</span>
             <input type="checkbox" id="notif-replies-enabled" checked>
           </label>
           <label class="toggle-row">
-            <span>Direct Messages</span>
+            <span data-i18n="settings.sounds_section.direct_messages">Direct Messages</span>
             <input type="checkbox" id="notif-dm-enabled" checked>
           </label>
           <label class="toggle-row">
@@ -1876,10 +1876,10 @@
 
           <!-- Server Banner -->
           <div class="settings-group" style="margin-top:12px">
-            <small class="settings-group-label">Server banner (wide, max 4 MB)</small>
+            <small class="settings-group-label" data-i18n="settings.admin.server_banner_label">Server banner (wide, max 4 MB)</small>
             <div class="server-banner-upload-area">
               <div class="server-banner-preview" id="server-banner-preview">
-                <span class="muted-text" style="font-size:11px">No banner</span>
+                <span class="muted-text" style="font-size:11px" data-i18n="settings.admin.no_banner">No banner</span>
               </div>
               <div class="server-banner-upload-controls">
                 <input type="file" id="server-banner-file" accept="image/jpeg,image/png,image/gif,image/webp" style="font-size:11px;max-width:160px">
@@ -1889,12 +1889,12 @@
                 </div>
               </div>
             </div>
-            <small class="settings-hint">Banner display settings (height, offset, header style) are in User Settings.</small>
+            <small class="settings-hint" data-i18n="settings.admin.server_banner_display_hint">Banner display settings (height, offset, header style) are in User Settings.</small>
           </div>
 
           <!-- Theme & Welcome -->
           <div class="settings-group" style="margin-top:12px">
-            <small class="settings-group-label">Appearance &amp; Welcome</small>
+            <small class="settings-group-label" data-i18n="settings.admin.appearance_group">Appearance &amp; Welcome</small>
             <label class="select-row">
               <span data-i18n="settings.admin.default_theme">Default Theme</span>
               <select id="default-theme-select" style="max-width:160px">
@@ -1937,18 +1937,18 @@
             </label>
             <small class="settings-hint" data-i18n="settings.admin.default_locale_hint">New users see Haven in this language on first visit. They can still pick their own.</small>
             <label class="select-row" style="margin-top:8px">
-              <span>Welcome Message</span>
-              <input type="text" id="welcome-message-input" maxlength="500" class="settings-text-input" style="max-width:280px" placeholder="e.g. Welcome {user}!">
+              <span data-i18n="settings.admin.welcome_message_label">Welcome Message</span>
+              <input type="text" id="welcome-message-input" maxlength="500" class="settings-text-input" style="max-width:280px" data-i18n-placeholder="settings.admin.welcome_message_placeholder" placeholder="e.g. Welcome {user}!">
             </label>
-            <small class="settings-hint">Shown when a new user joins a channel. Use <code>{user}</code> for the username. Leave blank to disable.</small>
+            <small class="settings-hint" data-i18n-html="settings.admin.welcome_message_hint">Shown when a new user joins a channel. Use <code>{user}</code> for the username. Leave blank to disable.</small>
           </div>
 
           <!-- Custom Themes -->
           <div class="settings-group" style="margin-top:12px">
-            <small class="settings-group-label">Custom Themes</small>
-            <p class="settings-hint" style="margin:0 0 8px">Drop <code>.theme.css</code> files into the <code>themes/</code> folder, then check the ones you want to appear in the theme picker for all users.</p>
+            <small class="settings-group-label" data-i18n="settings.admin.custom_themes_label">Custom Themes</small>
+            <p class="settings-hint" style="margin:0 0 8px" data-i18n-html="settings.admin.custom_themes_hint">Drop <code>.theme.css</code> files into the <code>themes/</code> folder, then check the ones you want to appear in the theme picker for all users.</p>
             <div id="admin-theme-list" style="display:flex;flex-direction:column;gap:6px">
-              <span style="font-size:12px;color:var(--text-muted)">No themes found. Add <code>.theme.css</code> files to the <code>themes/</code> folder and refresh.</span>
+              <span style="font-size:12px;color:var(--text-muted)" data-i18n-html="settings.admin.custom_themes_empty">No themes found. Add <code>.theme.css</code> files to the <code>themes/</code> folder and refresh.</span>
             </div>
           </div>
         </div>
@@ -1998,17 +1998,17 @@
           <!-- (#5344) Registration token — independent of whitelist; can be used together or alone -->
           <div style="margin-top:14px; padding-top:10px; border-top:1px dashed var(--border);">
             <label class="toggle-row">
-              <span>🔑 Require invite token</span>
+              <span data-i18n="settings.admin.registration_token_label">🔑 Require invite token</span>
               <input type="checkbox" id="registration-token-enabled">
             </label>
-            <small class="settings-hint">When enabled, anyone registering must enter the token below. Works alongside the whitelist (both checks must pass) or on its own.</small>
+            <small class="settings-hint" data-i18n="settings.admin.registration_token_hint">When enabled, anyone registering must enter the token below. Works alongside the whitelist (both checks must pass) or on its own.</small>
             <div id="registration-token-display" style="display:flex;align-items:center;gap:6px;margin-top:6px;">
               <code id="registration-token-value" style="font-family:monospace;font-size:1rem;letter-spacing:0.05em;opacity:0.7">—</code>
-              <button class="btn-sm" id="copy-registration-token-btn" title="Copy token">📋</button>
+              <button class="btn-sm" id="copy-registration-token-btn" data-i18n-title="settings.admin.registration_token_copy" title="Copy token">📋</button>
             </div>
             <div style="display:flex;gap:4px;margin-top:4px;">
-              <button class="btn-sm btn-accent" id="generate-registration-token-btn">Generate / Reroll</button>
-              <button class="btn-sm" id="clear-registration-token-btn">Clear</button>
+              <button class="btn-sm btn-accent" id="generate-registration-token-btn" data-i18n="settings.admin.registration_token_generate">Generate / Reroll</button>
+              <button class="btn-sm" id="clear-registration-token-btn" data-i18n="settings.admin.registration_token_clear">Clear</button>
             </div>
           </div>
         </div>
@@ -2027,57 +2027,57 @@
           </div>
           <div style="margin-top:12px;">
             <label class="select-row">
-              <span>Vanity Invite Link</span>
-              <input type="text" id="vanity-code-input" maxlength="32" class="settings-text-input" style="max-width:160px" placeholder="my-server">
+              <span data-i18n="settings.admin.vanity_invite_label">Vanity Invite Link</span>
+              <input type="text" id="vanity-code-input" maxlength="32" class="settings-text-input" style="max-width:160px" data-i18n-placeholder="settings.admin.vanity_invite_placeholder" placeholder="my-server">
             </label>
-            <small class="settings-hint">Custom invite slug (3-32 chars, letters, numbers, hyphens, underscores). People can join via <code>/invite/your-slug</code></small>
+            <small class="settings-hint" data-i18n-html="settings.admin.vanity_invite_hint">Custom invite slug (3-32 chars, letters, numbers, hyphens, underscores). People can join via <code>/invite/your-slug</code></small>
             <div style="display:flex;gap:4px;margin-top:4px">
-              <button class="btn-sm btn-accent" id="vanity-code-save-btn">Save</button>
-              <button class="btn-sm" id="vanity-code-clear-btn">Clear</button>
+              <button class="btn-sm btn-accent" id="vanity-code-save-btn" data-i18n="modals.common.save">Save</button>
+              <button class="btn-sm" id="vanity-code-clear-btn" data-i18n="settings.admin.invite_clear_btn">Clear</button>
             </div>
           </div>
           <!-- (#5345) Default channels for invite-code joiners.
                Private channels are always excluded; this lets the admin
                narrow it further to a curated set of public channels. -->
           <div style="margin-top:14px; padding-top:10px; border-top:1px dashed var(--border);">
-            <h6 style="margin:0 0 4px;font-size:0.85rem;font-weight:600">📋 Default channels for invite joiners</h6>
-            <small class="settings-hint">Pick which public channels people land in when they use the invite code or vanity link. Private channels are <strong>never</strong> auto-joined regardless of selection. Leave everything checked to grant all public channels.</small>
+            <h6 style="margin:0 0 4px;font-size:0.85rem;font-weight:600" data-i18n="settings.admin.default_join_channels_title">📋 Default channels for invite joiners</h6>
+            <small class="settings-hint" data-i18n-html="settings.admin.default_join_channels_hint">Pick which public channels people land in when they use the invite code or vanity link. Private channels are <strong>never</strong> auto-joined regardless of selection. Leave everything checked to grant all public channels.</small>
             <div id="default-join-channels-list" style="margin-top:8px;max-height:220px;overflow-y:auto;border:1px solid var(--border);border-radius:6px;padding:6px">
-              <p class="muted-text" style="margin:4px 0;font-size:0.85rem">Loading channels...</p>
+              <p class="muted-text" style="margin:4px 0;font-size:0.85rem" data-i18n="modals.common.loading">Loading...</p>
             </div>
             <div style="display:flex;gap:4px;margin-top:6px">
-              <button class="btn-sm" id="default-join-channels-all-btn" type="button">Select all</button>
-              <button class="btn-sm" id="default-join-channels-none-btn" type="button">Select none</button>
-              <button class="btn-sm btn-accent" id="default-join-channels-save-btn" type="button">Save</button>
+              <button class="btn-sm" id="default-join-channels-all-btn" type="button" data-i18n="settings.admin.guest_select_all">Select all</button>
+              <button class="btn-sm" id="default-join-channels-none-btn" type="button" data-i18n="settings.admin.guest_select_none">Select none</button>
+              <button class="btn-sm btn-accent" id="default-join-channels-save-btn" type="button" data-i18n="settings.admin.guest_save">Save</button>
             </div>
           </div>
 
           <!-- Managed invite links live in their own popout (each card is large,
                so keep the settings panel uncluttered). -->
           <div style="margin-top:18px; padding-top:12px; border-top:1px solid var(--border);">
-            <h6 style="margin:0 0 4px;font-size:0.85rem;font-weight:600">🔗 Invite Links</h6>
-            <small class="settings-hint">Shareable links that drop people straight into the channels you pick — no code to type. Each link can be turned off, limited to a number of people, or set to expire.</small>
-            <button class="btn-sm btn-accent" id="open-invite-links-btn" type="button" style="margin-top:8px">🔗 Manage Invite Links <span id="invite-links-count" class="muted-text" style="font-weight:normal"></span></button>
+            <h6 style="margin:0 0 4px;font-size:0.85rem;font-weight:600" data-i18n="settings.admin.invite_links_title">🔗 Invite Links</h6>
+            <small class="settings-hint" data-i18n="settings.admin.invite_links_hint">Shareable links that drop people straight into the channels you pick — no code to type. Each link can be turned off, limited to a number of people, or set to expire.</small>
+            <button class="btn-sm btn-accent" id="open-invite-links-btn" type="button" style="margin-top:8px">🔗 <span data-i18n="settings.admin.invite_links_manage_btn">Manage Invite Links</span> <span id="invite-links-count" class="muted-text" style="font-weight:normal"></span></button>
           </div>
         </div>
         <!-- (#5381) Guest mode — password-less drop-in access scoped to a whitelist of channels -->
         <div class="admin-settings" id="section-guests" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
-          <h5 class="settings-section-subtitle">👤 Join as Guest</h5>
-          <small class="settings-hint">Show a "Join as Guest" button on the login page. Guests pick a username, get a temporary account with no password, and can only see the channels you whitelist below. Guests cannot DM, and their account is deleted when they disconnect (username freed).</small>
+          <h5 class="settings-section-subtitle" data-i18n="settings.admin.guest_title">👤 Join as Guest</h5>
+          <small class="settings-hint" data-i18n="settings.admin.guest_hint">Show a "Join as Guest" button on the login page. Guests pick a username, get a temporary account with no password, and can only see the channels you whitelist below. Guests cannot DM, and their account is deleted when they disconnect (username freed).</small>
           <label class="toggle-row" style="margin-top:8px">
-            <span>Allow guests</span>
+            <span data-i18n="settings.admin.guest_allow">Allow guests</span>
             <input type="checkbox" id="guests-enabled">
           </label>
           <div style="margin-top:10px;">
-            <h6 style="margin:0 0 4px;font-size:0.85rem;font-weight:600">📋 Channels guests can access</h6>
-            <small class="settings-hint">Pick which channels guests can see and post in. Pick none and the Guest button won't be very useful. DMs are never available to guests.</small>
+            <h6 style="margin:0 0 4px;font-size:0.85rem;font-weight:600" data-i18n="settings.admin.guest_channels_title">📋 Channels guests can access</h6>
+            <small class="settings-hint" data-i18n="settings.admin.guest_channels_hint">Pick which channels guests can see and post in. Pick none and the Guest button won't be very useful. DMs are never available to guests.</small>
             <div id="guest-channels-list" style="margin-top:8px;max-height:220px;overflow-y:auto;border:1px solid var(--border);border-radius:6px;padding:6px">
-              <p class="muted-text" style="margin:4px 0;font-size:0.85rem">Loading channels...</p>
+              <p class="muted-text" style="margin:4px 0;font-size:0.85rem" data-i18n="modals.common.loading">Loading...</p>
             </div>
             <div style="display:flex;gap:4px;margin-top:6px">
-              <button class="btn-sm" id="guest-channels-all-btn" type="button">Select all</button>
-              <button class="btn-sm" id="guest-channels-none-btn" type="button">Select none</button>
-              <button class="btn-sm btn-accent" id="guest-channels-save-btn" type="button">Save</button>
+              <button class="btn-sm" id="guest-channels-all-btn" type="button" data-i18n="settings.admin.guest_select_all">Select all</button>
+              <button class="btn-sm" id="guest-channels-none-btn" type="button" data-i18n="settings.admin.guest_select_none">Select none</button>
+              <button class="btn-sm btn-accent" id="guest-channels-save-btn" type="button" data-i18n="settings.admin.guest_save">Save</button>
             </div>
           </div>
         </div>
@@ -2125,7 +2125,7 @@
               <input type="file" id="backup-restore-file" accept=".zip" style="flex:1 1 200px;min-width:0;max-width:100%">
               <button class="btn-sm btn-accent" id="backup-restore-btn">⬆️ <span data-i18n="settings.admin.backup_restore_btn">Restore</span></button>
             </div>
-            <small class="settings-hint" style="margin-top:6px;display:block;color:var(--danger,#e84a4a)" data-i18n="settings.admin.backup_restore_warning"><strong>Warning:</strong> Restoring overwrites the current server data. The server will restart automatically — your hosting setup must support auto-restart (Docker, systemd, the Haven installer service, etc.). The previous database is preserved as <code>haven.db.pre-restore</code> for one cycle.</small>
+            <small class="settings-hint" style="margin-top:6px;display:block;color:var(--danger,#e84a4a)" data-i18n-html="settings.admin.backup_restore_warning"><strong>Warning:</strong> Restoring overwrites the current server data. The server will restart automatically — your hosting setup must support auto-restart (Docker, systemd, the Haven installer service, etc.). The previous database is preserved as <code>haven.db.pre-restore</code> for one cycle.</small>
           </div>
           <div class="settings-group" style="margin-top:14px">
             <small class="settings-group-label" data-i18n="settings.admin.auto_backup_label">Automatic Backups</small>
@@ -2136,11 +2136,11 @@
             <label class="select-row" style="margin-top:6px">
               <span data-i18n="settings.admin.auto_backup_interval">Interval</span>
               <select id="auto-backup-interval" class="settings-number-input">
-                <option value="6">Every 6 hours</option>
-                <option value="12">Every 12 hours</option>
-                <option value="24" selected>Daily</option>
-                <option value="168">Weekly</option>
-                <option value="720">Monthly (~30d)</option>
+                <option value="6" data-i18n="settings.admin.auto_backup_interval_6h">Every 6 hours</option>
+                <option value="12" data-i18n="settings.admin.auto_backup_interval_12h">Every 12 hours</option>
+                <option value="24" selected data-i18n="settings.admin.auto_backup_interval_daily">Daily</option>
+                <option value="168" data-i18n="settings.admin.auto_backup_interval_weekly">Weekly</option>
+                <option value="720" data-i18n="settings.admin.auto_backup_interval_monthly">Monthly (~30d)</option>
               </select>
             </label>
             <label class="select-row" style="margin-top:6px">
@@ -2149,12 +2149,12 @@
             </label>
             <div class="backup-checkboxes" style="display:flex;flex-direction:column;gap:4px;margin-top:6px">
               <small class="settings-hint" data-i18n="settings.admin.auto_backup_sections_label">Include in scheduled backups:</small>
-              <label class="checkbox-row"><input type="checkbox" class="auto-backup-include" value="channels" checked> Channels &amp; roles</label>
-              <label class="checkbox-row"><input type="checkbox" class="auto-backup-include" value="users" checked> Users</label>
-              <label class="checkbox-row"><input type="checkbox" class="auto-backup-include" value="settings" checked> Server settings</label>
-              <label class="checkbox-row"><input type="checkbox" class="auto-backup-include" value="messages" checked> Messages</label>
-              <label class="checkbox-row"><input type="checkbox" class="auto-backup-include" value="dms"> Direct messages <small class="settings-hint" style="margin-left:6px;opacity:.75">(E2E ciphertext)</small></label>
-              <label class="checkbox-row"><input type="checkbox" class="auto-backup-include" value="files"> Uploaded files</label>
+              <label class="checkbox-row"><input type="checkbox" class="auto-backup-include" value="channels" checked> <span data-i18n="settings.admin.backup_inc_channels">Channels &amp; roles</span></label>
+              <label class="checkbox-row"><input type="checkbox" class="auto-backup-include" value="users" checked> <span data-i18n="settings.admin.backup_inc_users">Users (no passwords / 2FA / emails)</span></label>
+              <label class="checkbox-row"><input type="checkbox" class="auto-backup-include" value="settings" checked> <span data-i18n="settings.admin.backup_inc_settings">Server settings</span></label>
+              <label class="checkbox-row"><input type="checkbox" class="auto-backup-include" value="messages" checked> <span data-i18n="settings.admin.backup_inc_messages">Messages (chat history)</span></label>
+              <label class="checkbox-row"><input type="checkbox" class="auto-backup-include" value="dms"> <span data-i18n="settings.admin.backup_inc_dms">Direct messages</span> <small class="settings-hint" style="margin-left:6px;opacity:.75" data-i18n="settings.admin.backup_inc_dms_short">(E2E ciphertext)</small></label>
+              <label class="checkbox-row"><input type="checkbox" class="auto-backup-include" value="files"> <span data-i18n="settings.admin.backup_inc_files">Uploaded files</span></label>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
               <button class="btn-sm btn-accent" id="auto-backup-save-btn" data-i18n="settings.admin.auto_backup_save">Save Schedule</button>
@@ -2202,11 +2202,11 @@
             <span data-i18n="settings.admin.session_duration">Login session duration</span>
             <select id="session-duration-days" class="settings-select">
               <option value="0" data-i18n="settings.admin.session_duration_never">Never expire (recommended)</option>
-              <option value="1">1 day</option>
-              <option value="7">7 days</option>
-              <option value="30">30 days</option>
-              <option value="90">90 days</option>
-              <option value="365">365 days</option>
+              <option value="1" data-i18n="settings.admin.session_duration_1">1 day</option>
+              <option value="7" data-i18n="settings.admin.session_duration_7">7 days</option>
+              <option value="30" data-i18n="settings.admin.session_duration_30">30 days</option>
+              <option value="90" data-i18n="settings.admin.session_duration_90">90 days</option>
+              <option value="365" data-i18n="settings.admin.session_duration_365">365 days</option>
             </select>
           </label>
           <small class="settings-hint" data-i18n="settings.admin.session_duration_hint">How long a login token stays valid before users must sign in again. "Never expire" keeps users logged in until they hit Logout or change their password. Applies to new logins only; existing tokens keep their original expiry until they expire or rotate.</small>
@@ -2263,20 +2263,20 @@
             <button class="btn-sm" id="reset-roles-btn" title="Reset all roles to deployment defaults">🔄 <span data-i18n="settings.admin.reset_roles_btn">Reset to Default</span></button>
           </div>
           <div class="settings-group" style="margin-top:12px">
-            <small class="settings-group-label">Role Icon Visibility</small>
+            <small class="settings-group-label" data-i18n="settings.admin.role_icon_group">Role Icon Visibility</small>
             <label class="toggle-row">
-              <span>Show role icons in sidebar</span>
+              <span data-i18n="settings.admin.role_icon_sidebar">Show role icons in sidebar</span>
               <input type="checkbox" id="role-icon-sidebar" checked>
             </label>
             <label class="toggle-row">
-              <span>Show role icons in chat</span>
+              <span data-i18n="settings.admin.role_icon_chat">Show role icons in chat</span>
               <input type="checkbox" id="role-icon-chat">
             </label>
             <label class="toggle-row">
-              <span>Show role icons after username</span>
+              <span data-i18n="settings.admin.role_icon_after_name">Show role icons after username</span>
               <input type="checkbox" id="role-icon-after-name">
             </label>
-            <small class="settings-hint">Controls where role icons appear. "After username" moves icons to the right side of the name instead of the left.</small>
+            <small class="settings-hint" data-i18n="settings.admin.role_icon_hint">Controls where role icons appear. "After username" moves icons to the right side of the name instead of the left.</small>
           </div>
           <div id="roles-list-preview" style="margin-top:8px;">
           </div>
@@ -2311,7 +2311,7 @@
         <div class="admin-settings" id="section-custom-tos" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
           <h5 class="settings-section-subtitle">⚖️ <span data-i18n="settings.admin.custom_tos_title">Custom Terms of Service</span></h5>
           <small class="settings-hint" data-i18n="settings.admin.custom_tos_hint">Add custom terms that appear before the default ToS on the login page. Supports plain text. Leave empty to show only the default Haven ToS.</small>
-          <textarea id="custom-tos-input" class="settings-textarea" rows="6" maxlength="50000" placeholder="Enter your custom terms of service..." style="margin-top:8px;width:100%;resize:vertical;min-height:80px;font-size:12px;padding:8px;border-radius:6px;border:1px solid var(--border);background:var(--bg-secondary);color:var(--text-primary);font-family:inherit;"></textarea>
+          <textarea id="custom-tos-input" class="settings-textarea" rows="6" maxlength="50000" data-i18n-placeholder="settings.admin.custom_tos_placeholder" placeholder="Enter your custom terms of service..." style="margin-top:8px;width:100%;resize:vertical;min-height:80px;font-size:12px;padding:8px;border-radius:6px;border:1px solid var(--border);background:var(--bg-secondary);color:var(--text-primary);font-family:inherit;"></textarea>
         </div>
         <!-- Discord Import (Admin only) -->
         <div class="admin-settings" id="section-import" style="margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">

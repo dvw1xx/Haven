@@ -3720,7 +3720,7 @@ _setupUI() {
       const data = await res.json();
       const files = data.files || [];
       if (!files.length) {
-        listEl.innerHTML = '<small class="settings-hint">No auto-backups yet.</small>';
+        listEl.innerHTML = `<small class="settings-hint">${t('settings.admin.auto_backup_none')}</small>`;
         return;
       }
       listEl.innerHTML = files.map(f => {
@@ -4042,7 +4042,7 @@ _setupUI() {
     if (!host) return;
     const chans = (this.channels || []).filter(c => !c.is_dm);
     if (chans.length === 0) {
-      host.innerHTML = '<p class="muted-text" style="margin:4px 0;font-size:0.85rem">No channels yet.</p>';
+      host.innerHTML = `<p class="muted-text" style="margin:4px 0;font-size:0.85rem">${t('settings.admin.guest_no_channels')}</p>`;
       return;
     }
     // CSV of channel ids. Empty string = no channels (guests can log in but have nowhere to go).
@@ -4066,8 +4066,8 @@ _setupUI() {
 
     const tagsFor = (ch) => {
       const tags = [];
-      if (ch.is_private || ch.code_visibility === 'private') tags.push('private');
-      if (ch.text_enabled === 0 && ch.voice_enabled) tags.push('voice');
+      if (ch.is_private || ch.code_visibility === 'private') tags.push(t('channels.tag_private'));
+      if (ch.text_enabled === 0 && ch.voice_enabled) tags.push(t('channels.tag_voice'));
       return tags.length
         ? ` <small style="color:var(--text-muted)">(${tags.join(', ')})</small>` : '';
     };
@@ -4093,7 +4093,7 @@ _setupUI() {
   this._renderGuestChannels = _renderGuestChannels;
   document.getElementById('guests-enabled')?.addEventListener('change', (e) => {
     this.socket.emit('update-server-setting', { key: 'guests_enabled', value: e.target.checked ? 'true' : 'false' });
-    this._showToast?.(e.target.checked ? 'Guest login enabled' : 'Guest login disabled', 'success');
+    this._showToast?.(e.target.checked ? t('settings.admin.guest_login_enabled') : t('settings.admin.guest_login_disabled'), 'success');
   });
   document.getElementById('guest-channels-all-btn')?.addEventListener('click', () => {
     document.querySelectorAll('.guest-channel-cb').forEach(cb => { cb.checked = true; });

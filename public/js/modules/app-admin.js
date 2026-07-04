@@ -539,7 +539,7 @@ _applyServerSettings() {
     if (this.serverSettings.server_banner) {
       bannerPreview.innerHTML = `<img src="${this._escapeHtml(this.serverSettings.server_banner)}" style="max-width:100%;max-height:80px;border-radius:6px;object-fit:cover">`;
     } else {
-      bannerPreview.innerHTML = '<span class="muted-text" style="font-size:11px">No banner</span>';
+      bannerPreview.innerHTML = `<span class="muted-text" style="font-size:11px">${t('settings.admin.no_banner')}</span>`;
     }
   }
 
@@ -954,7 +954,7 @@ async _renderAdminThemeList() {
   } catch { /* server not ready */ }
 
   if (themes.length === 0) {
-    container.innerHTML = '<span style="font-size:12px;color:var(--text-muted)">No themes found. Add <code>.theme.css</code> files to the <code>themes/</code> folder and refresh.</span>';
+    container.innerHTML = `<span style="font-size:12px;color:var(--text-muted)">${t('settings.admin.custom_themes_empty')}</span>`;
     return;
   }
 
@@ -3343,14 +3343,14 @@ _renderRoleDetail() {
       <input type="number" class="settings-number-input" id="role-edit-level" value="${role.level}" min="1" max="99">
       <label class="settings-label" style="margin-top:8px;">${t('settings.admin.role_form.color')}</label>
       <input type="color" id="role-edit-color" value="${role.color || '#aaaaaa'}" style="width:50px;height:30px;border:none;cursor:pointer">
-      <label class="settings-label" style="margin-top:8px;">Role Icon</label>
+      <label class="settings-label" style="margin-top:8px;">${t('settings.admin.role_form.icon')}</label>
       <div class="role-icon-upload-row">
-        ${role.icon ? `<img class="role-icon-preview" src="${this._escapeHtml(role.icon)}" alt="icon">` : '<div class="role-icon-preview" style="display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-muted)">None</div>'}
+        ${role.icon ? `<img class="role-icon-preview" src="${this._escapeHtml(role.icon)}" alt="icon">` : `<div class="role-icon-preview" style="display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-muted)">${t('settings.admin.role_form.icon_none')}</div>`}
         <input type="file" id="role-icon-file" accept="image/png,image/jpeg,image/gif,image/webp" style="display:none">
-        <button class="btn-sm" id="role-icon-upload-btn" type="button">Upload</button>
-        ${role.icon ? '<button class="btn-sm danger" id="role-icon-remove-btn" type="button">Remove</button>' : ''}
+        <button class="btn-sm" id="role-icon-upload-btn" type="button">${t('settings.admin.upload_btn')}</button>
+        ${role.icon ? `<button class="btn-sm danger" id="role-icon-remove-btn" type="button">${t('settings.admin.remove_btn')}</button>` : ''}
       </div>
-      <small class="muted-text" style="font-size:11px;">Icon shown next to role name (auto-resized to 16×16). Max 512KB.</small>
+      <small class="muted-text" style="font-size:11px;">${t('settings.admin.role_form.icon_hint')}</small>
       <label class="toggle-row" style="margin-top:12px;">
         <span>${t('settings.admin.role_form.auto_assign')}</span>
         <input type="checkbox" id="role-edit-auto-assign" ${role.auto_assign ? 'checked' : ''}>
@@ -3396,7 +3396,7 @@ _renderRoleDetail() {
   iconFileInput?.addEventListener('change', async () => {
     const file = iconFileInput.files[0];
     if (!file) return;
-    if (file.size > 512 * 1024) { this._showToast('Icon must be under 512KB', 'error'); return; }
+    if (file.size > 512 * 1024) { this._showToast(t('settings.admin.role_form.icon_too_large'), 'error'); return; }
     // Auto-resize to 16x16 on a canvas so any image size works
     let uploadFile = file;
     try {
@@ -3425,7 +3425,7 @@ _renderRoleDetail() {
   document.getElementById('role-icon-remove-btn')?.addEventListener('click', () => {
     this._pendingRoleIcon = null;
     const preview = panel.querySelector('.role-icon-preview');
-    if (preview) { preview.outerHTML = '<div class="role-icon-preview" style="display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-muted)">None</div>'; }
+    if (preview) { preview.outerHTML = `<div class="role-icon-preview" style="display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-muted)">${t('settings.admin.role_form.icon_none')}</div>`; }
     const removeBtn = document.getElementById('role-icon-remove-btn');
     if (removeBtn) removeBtn.remove();
     this._showToast('Icon removed — save role to apply', 'success');

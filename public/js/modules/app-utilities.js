@@ -876,6 +876,9 @@ _debouncedScrollToBottom() {
 },
 
 _showToast(message, type = 'info', action = null, duration = 4000) {
+  if (typeof message === 'string' && typeof localizeServerMsg === 'function') {
+    message = localizeServerMsg(message);
+  }
   const container = document.getElementById('toast-container');
   const toast = document.createElement('div');
   toast.className = `toast ${type}`;

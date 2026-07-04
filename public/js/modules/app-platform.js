@@ -954,7 +954,9 @@ _showE2EPasswordModal() {
   if (this._e2ePwAttempts.length >= 5) {
     const oldest = this._e2ePwAttempts[0];
     const waitSec = Math.ceil((60_000 - (now - oldest)) / 1000);
-    errorEl.textContent = `Too many attempts. Try again in ${waitSec}s.`;
+    errorEl.textContent = typeof localizeServerMsg === 'function'
+      ? localizeServerMsg(`Too many attempts. Try again in ${waitSec}s.`)
+      : `Too many attempts. Try again in ${waitSec}s.`;
     errorEl.style.display = 'block';
     submitBtn.disabled = true;
   }
@@ -985,7 +987,9 @@ async _submitE2EPassword() {
   if (this._e2ePwAttempts.length >= 5) {
     const oldest = this._e2ePwAttempts[0];
     const waitSec = Math.ceil((60_000 - (now - oldest)) / 1000);
-    errorEl.textContent = `Too many attempts. Try again in ${waitSec}s.`;
+    errorEl.textContent = typeof localizeServerMsg === 'function'
+      ? localizeServerMsg(`Too many attempts. Try again in ${waitSec}s.`)
+      : `Too many attempts. Try again in ${waitSec}s.`;
     errorEl.style.display = 'block';
     submitBtn.disabled = true;
     return;

@@ -2511,14 +2511,14 @@ _setupToolbarIconPicker() {
 
   const defaultOrder = ['react', 'reply', 'quote', 'thread', 'pin', 'archive', 'edit', 'delete'];
   const actionLabels = {
-    react: 'React',
-    reply: 'Reply',
-    quote: 'Quote',
-    thread: 'Thread',
-    pin: 'Pin / Unpin',
-    archive: 'Protect / Unprotect',
-    edit: 'Edit',
-    delete: 'Delete'
+    react: t('msg_toolbar.react'),
+    reply: t('msg_toolbar.reply'),
+    quote: t('msg_toolbar.quote'),
+    thread: t('msg_toolbar.thread'),
+    pin: t('msg_toolbar.pin_unpin'),
+    archive: t('msg_toolbar.protect_unprotect'),
+    edit: t('msg_toolbar.edit'),
+    delete: t('msg_toolbar.delete')
   };
 
   const normalizeOrder = (value) => {
@@ -2571,8 +2571,8 @@ _setupToolbarIconPicker() {
       row.innerHTML = `
         <span class="toolbar-order-item-label">${actionLabels[key] || key}</span>
         <div class="toolbar-order-item-controls">
-          <button type="button" class="toolbar-order-move" data-dir="up" data-key="${key}" ${index === 0 ? 'disabled' : ''} title="Move up">▲</button>
-          <button type="button" class="toolbar-order-move" data-dir="down" data-key="${key}" ${index === currentOrder.length - 1 ? 'disabled' : ''} title="Move down">▼</button>
+          <button type="button" class="toolbar-order-move" data-dir="up" data-key="${key}" ${index === 0 ? 'disabled' : ''} title="${t('msg_toolbar.move_up')}">▲</button>
+          <button type="button" class="toolbar-order-move" data-dir="down" data-key="${key}" ${index === currentOrder.length - 1 ? 'disabled' : ''} title="${t('msg_toolbar.move_down')}">▼</button>
         </div>
       `;
       orderList.appendChild(row);

@@ -213,6 +213,7 @@
   });
 
   function showError(msg) {
+    if (typeof localizeServerMsg === 'function') msg = localizeServerMsg(msg);
     errorEl.textContent = msg;
     errorEl.style.display = 'block';
   }

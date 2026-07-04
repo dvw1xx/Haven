@@ -81,6 +81,37 @@ const I18n = (() => {
     return str;
   }
 
+  // Map known English server/socket error strings to locale keys.
+  function localizeServerMsg(msg) {
+    if (typeof msg !== 'string') return msg;
+
+    const exact = {
+      'Slow down — too many requests': 'slowmode.too_many_requests',
+      'Slow down — you\'re sending messages too fast': 'slowmode.messages_too_fast',
+      'Too many attempts. Try again in a minute.': 'auth.errors.too_many_attempts_minute',
+      'Too many attempts. Try again in a few minutes.': 'auth.errors.too_many_attempts_minutes',
+    };
+    if (exact[msg]) {
+      const val = t(exact[msg]);
+      return val !== exact[msg] ? val : msg;
+    }
+
+    let m;
+    if ((m = msg.match(/^Slow mode — wait (\d+)s before sending another message$/))) {
+      const val = t('slowmode.wait', { seconds: m[1] });
+      return val !== 'slowmode.wait' ? val : msg;
+    }
+    if ((m = msg.match(/^You are muted for (\d+) more minute(?:s)?$/))) {
+      const val = t('slowmode.muted_for', { minutes: m[1] });
+      return val !== 'slowmode.muted_for' ? val : msg;
+    }
+    if ((m = msg.match(/^Too many attempts\. Try again in (\d+)s\.$/))) {
+      const val = t('auth.errors.too_many_attempts_seconds', { seconds: m[1] });
+      return val !== 'auth.errors.too_many_attempts_seconds' ? val : msg;
+    }
+    return msg;
+  }
+
   // ── Apply data-i18n* attributes to DOM elements ──────────────────────
   // Can be scoped to a subtree by passing a root element.
   function applyDOM(root = document) {
@@ -150,6 +181,7 @@ const I18n = (() => {
     load,
     setLocale,
     t,
+    localizeServerMsg,
     applyDOM,
     get locale()    { return _locale; },
     get supported() { return [...SUPPORTED]; },
@@ -161,6 +193,7 @@ window.i18n = I18n;
 
 /** Shorthand: t('key') or t('key', { param: value }) */
 window.t = (key, params) => I18n.t(key, params);
+window.localizeServerMsg = (msg) => I18n.localizeServerMsg(msg);
 
 // Kick off init from the module itself so app.html doesn't need an inline
 // <script>i18n.init()</script> call. The page CSP forbids inline scripts

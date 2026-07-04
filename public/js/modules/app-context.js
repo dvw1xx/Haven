@@ -808,7 +808,7 @@ _showPushError(reason) {
     const settingsUrl = 'brave://settings/privacy';
     html += `<div style="margin-top:12px;padding:10px;background:var(--bg-secondary);border-radius:6px;font-family:monospace;font-size:13px;display:flex;align-items:center;gap:8px;justify-content:center;">
       <span style="user-select:all;">${settingsUrl}</span>
-      <button class="btn-accent" onclick="navigator.clipboard.writeText('${settingsUrl}');this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',1500)"
+      <button class="btn-accent" id="push-brave-copy-btn" type="button"
         style="padding:4px 10px;font-size:12px;min-width:52px;">Copy</button>
     </div>
     <p style="color:var(--text-muted);font-size:11px;margin:8px 0 0;">Paste this into your Brave address bar, then enable "Use Google Services for Push Messaging" and restart Brave.</p>`;
@@ -834,6 +834,16 @@ _showPushError(reason) {
   }
 
   reasonEl.innerHTML = html;
+  const copyBtn = reasonEl.querySelector('#push-brave-copy-btn');
+  if (copyBtn) {
+    const settingsUrl = 'brave://settings/privacy';
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(settingsUrl).then(() => {
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1500);
+      }).catch(() => {});
+    });
+  }
   modal.style.display = 'flex';
 },
 
@@ -954,7 +964,7 @@ async _syncTunnelState(enabled) {
   const provider = document.getElementById('tunnel-provider-select')?.value || 'localtunnel';
   const statusEl = document.getElementById('tunnel-status-display');
   const btn = document.getElementById('tunnel-toggle-btn');
-  if (statusEl) statusEl.textContent = enabled ? 'Starting…' : 'Stopping…';
+  if (statusEl) statusEl.textContent = enabled ? t('settings.admin.tunnel_starting') : t('settings.admin.tunnel_stopping');
   if (btn) btn.disabled = true;
   try {
     const res = await fetch('/api/tunnel/sync', {
@@ -967,7 +977,7 @@ async _syncTunnelState(enabled) {
     });
     if (!res.ok) {
       console.error('Tunnel sync failed:', res.status);
-      if (statusEl) statusEl.textContent = 'Sync failed';
+      if (statusEl) statusEl.textContent = t('settings.admin.tunnel_sync_failed');
       return;
     }
     // Update status from the response directly (no delay needed)
@@ -975,7 +985,7 @@ async _syncTunnelState(enabled) {
     this._updateTunnelStatusUI(data);
   } catch (err) {
     console.error('Tunnel sync error:', err);
-    if (statusEl) statusEl.textContent = 'Error';
+    if (statusEl) statusEl.textContent = t('settings.admin.tunnel_error');
   } finally {
     if (btn) btn.disabled = false;
   }
@@ -1000,7 +1010,7 @@ async _refreshTunnelStatus() {
     }
   } catch (err) {
     const statusEl = document.getElementById('tunnel-status-display');
-    if (statusEl) statusEl.textContent = 'Error checking status';
+    if (statusEl) statusEl.textContent = t('settings.admin.tunnel_status_error');
     console.error('Tunnel status error:', err);
   }
 },
@@ -1011,11 +1021,11 @@ _updateTunnelStatusUI(data) {
   const btn = document.getElementById('tunnel-toggle-btn');
   if (btn) {
     if (data.active) {
-      btn.textContent = 'Stop Tunnel';
+      btn.textContent = t('settings.admin.tunnel_stop_btn');
       btn.classList.add('btn-danger');
       btn.classList.remove('btn-accent');
     } else {
-      btn.textContent = 'Start Tunnel';
+      btn.textContent = t('settings.admin.tunnel_start_btn');
       btn.classList.remove('btn-danger');
       btn.classList.add('btn-accent');
     }
@@ -1023,10 +1033,10 @@ _updateTunnelStatusUI(data) {
   if (!statusEl) return;
   if (data.active && data.url) {
     statusEl.textContent = data.url;
-    statusEl.title = 'Tunnel is active — click to copy';
+    statusEl.title = t('settings.admin.tunnel_active_title');
     statusEl.style.cursor = 'pointer';
     statusEl.onclick = () => {
-      const markCopied = () => { statusEl.textContent = 'Copied!'; };
+      const markCopied = () => { statusEl.textContent = t('settings.admin.tunnel_copied'); };
       navigator.clipboard.writeText(data.url).then(markCopied).catch(() => {
         try {
           const ta = document.createElement('textarea');
@@ -1042,11 +1052,11 @@ _updateTunnelStatusUI(data) {
       setTimeout(() => { statusEl.textContent = data.url; }, 1500);
     };
   } else if (data.starting) {
-    statusEl.textContent = 'Starting…';
+    statusEl.textContent = t('settings.admin.tunnel_starting');
     statusEl.style.cursor = '';
     statusEl.onclick = null;
   } else {
-    statusEl.textContent = data.error || 'Inactive';
+    statusEl.textContent = data.error || t('settings.admin.tunnel_inactive');
     statusEl.style.cursor = '';
     statusEl.onclick = null;
   }

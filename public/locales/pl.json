@@ -69,7 +69,10 @@
       "enter_admin_credentials": "Najpierw wprowadź swoją nazwę użytkownika i hasło administratora powyżej",
       "enter_auth_code": "Wprowadź kod uwierzytelniający",
       "session_expired": "Sesja wygasła — zaloguj się ponownie",
-      "password_reset_success": "Hasło zostało zresetowane. Możesz teraz zalogować się nowym hasłem."
+      "password_reset_success": "Hasło zostało zresetowane. Możesz teraz zalogować się nowym hasłem.",
+      "too_many_attempts_seconds": "Zbyt wiele prób. Spróbuj ponownie za {{seconds}} s.",
+      "too_many_attempts_minute": "Zbyt wiele prób. Spróbuj ponownie za minutę.",
+      "too_many_attempts_minutes": "Zbyt wiele prób. Spróbuj ponownie za kilka minut."
     }
   },
   "app": {
@@ -112,7 +115,8 @@
       "organize_dms": "Organizuj wiadomości prywatne",
       "drag_to_resize": "Przeciągnij, aby zmienić rozmiar",
       "toggle_members_panel": "Przełącz panel członków",
-      "settings": "Ustawienia"
+      "settings": "Ustawienia",
+      "jump_to_bottom": "Przewiń na dół"
     },
     "messages": {
       "edited": "(edytowano)",
@@ -150,6 +154,10 @@
       "invisible": "Niewidoczny",
       "set_status": "Ustaw status",
       "custom_status_placeholder": "Własny status..."
+    },
+    "status": {
+      "connected": "Połączono",
+      "server_connection": "Połączenie z serwerem"
     }
   },
   "toasts": {
@@ -205,7 +213,7 @@
     "record_set": "{{user}} pobił rekord w {{game}}: {{score}}!",
     "burn_armed": "🔥 Zniszczenie po przeczytaniu aktywne — następna wiadomość usunie się 30s po obejrzeniu",
     "burn_disarmed": "Zniszczenie po przeczytaniu wyłączone",
-    "channel_hidden": "Channel \"{{name}}\" hidden"
+    "channel_hidden": "Kanał \"{{name}}\" ukryty"
   },
   "utils": {
     "today_at": "Dzisiaj o {{time}}",
@@ -223,7 +231,12 @@
     "pin": "Przypnij",
     "unpin": "Odepnij",
     "edit": "Edytuj",
-    "delete": "Usuń"
+    "delete": "Usuń",
+    "thread": "Wątek",
+    "pin_unpin": "Przypnij / Odepnij",
+    "protect_unprotect": "Chroń / Usuń ochronę",
+    "move_up": "W górę",
+    "move_down": "W dół"
   },
   "pinned_panel": {
     "count_one": "{{count}} przypięta wiadomość",
@@ -345,11 +358,13 @@
     "channel_options": "Opcje kanału",
     "unknown_user": "Nieznany",
     "more_options": "Więcej opcji",
-    "hidden_channels_count": "{{count}} hidden channels",
-    "hidden_channels_restore_title": "Show hidden channels",
-    "no_hidden_channels": "No hidden channels",
-    "show_all_hidden": "Show all",
-    "unhide_channel": "Unhide"
+    "hidden_channels_count": "{{count}} ukrytych kanałów",
+    "hidden_channels_restore_title": "Pokaż ukryte kanały",
+    "no_hidden_channels": "Brak ukrytych kanałów",
+    "show_all_hidden": "Pokaż wszystkie",
+    "unhide_channel": "Pokaż ponownie",
+    "tag_voice": "głosowy",
+    "tag_private": "prywatny"
   },
   "channel": {
     "server_joined": "Kod serwera zaakceptowany — dołączono do {{count}} kanału/kanałów",
@@ -411,7 +426,8 @@
   "slowmode": {
     "wait": "Tryb wolny — poczekaj {{seconds}}s przed wysłaniem kolejnej wiadomości",
     "too_many_requests": "Zwolnij — zbyt wiele żądań",
-    "muted_for": "Jesteś wyciszony przez jeszcze {{minutes}} minutę/minut"
+    "messages_too_fast": "Zwolnij — wysyłasz wiadomości zbyt szybko",
+    "muted_for": "Jesteś wyciszony — pozostało {{minutes}} min"
   },
   "welcome": {
     "title": "Witaj w Haven",
@@ -458,7 +474,8 @@
       "protected_by": "{{name}} chronił wiadomość przed usunięciem",
       "message_unprotected": "Wiadomość nie jest chroniona przed usunięciem"
     },
-    "recover_encryption": "Odzyskaj klucze z kopii zapasowej"
+    "recover_encryption": "Odzyskaj klucze z kopii zapasowej",
+    "media_gallery": "Pliki i media"
   },
   "media": {
     "upload_file_title": "Prześlij plik",
@@ -523,6 +540,7 @@
     "music_pip_minimize": "Minimalizuj (wróć do panelu)",
     "select_channel_first": "Najpierw wybierz kanał",
     "uploads_disabled": "Przesyłanie mediów jest wyłączone na tym kanale",
+    "soundboard_disabled": "Panel dźwięków jest wyłączony na tym kanale",
     "file_too_large": "Plik zbyt duży (maks. {{maxMb}} MB)"
   },
   "right_sidebar": {
@@ -573,6 +591,7 @@
       "mute": "Wycisz",
       "ban": "Zablokuj",
       "delete_user": "Usuń użytkownika",
+      "reset_password": "Zresetuj hasło",
       "transfer_admin": "Przenieś uprawnienia administratora",
       "add_to_channel": "Dodaj do kanału"
     },
@@ -651,8 +670,9 @@
       "user_group": "Użytkownik",
       "language": "Język",
       "layout": "Układ",
+      "score_badges": "Odznaki wyników",
       "sounds": "Dźwięki",
-      "push": "Push",
+      "push": "Powiadomienia push",
       "password": "Hasło",
       "two_factor": "Uwierzytelnianie dwuskładnikowe",
       "recovery": "Odzyskiwanie",
@@ -672,9 +692,12 @@
       "emojis": "Emoji",
       "roles": "Role",
       "tunnel": "Tunel",
-      "bots": "Boty",
+      "bots": "Webhooki",
       "import": "Import",
-      "mod_mode": "Tryb moderatora"
+      "mod_mode": "Tryb moderatora",
+      "debug": "Debug",
+      "backup": "Kopia zapasowa",
+      "audit_log": "Dziennik audytu"
     },
     "language_section": {
       "title": "Język",
@@ -701,6 +724,25 @@
       "xl": "XL",
       "xl_hint": "Bardzo duży — baza 20px"
     },
+    "emoji_size": {
+      "title": "Rozmiar reakcji",
+      "small": "Mały",
+      "small_hint": "Małe reakcje",
+      "normal": "Normalny",
+      "normal_hint": "Normalne reakcje (domyślnie)",
+      "large": "Duży",
+      "large_hint": "Duże reakcje",
+      "xl": "XL",
+      "xl_hint": "Bardzo duże reakcje"
+    },
+    "role_display": {
+      "title": "Wyświetlanie ról",
+      "colored_name": "Kolorowa nazwa",
+      "colored_name_hint": "Pokoloruj nazwę użytkownika kolorem roli",
+      "dot": "Kropka",
+      "dot_hint": "Pokaż kolorową kropkę obok nazwy (klasycznie)",
+      "hint": "Jak kolory ról są wyświetlane obok nazw użytkowników na czacie i liście członków."
+    },
     "image_display": {
       "title": "Wyświetlanie obrazów",
       "thumbnail": "Miniatura",
@@ -711,8 +753,12 @@
     "sounds_section": {
       "title": "Dźwięki",
       "notifications": "Powiadomienia",
-      "auto_accept_streams": "Automatyczne przyjmowanie streamów",
-      "auto_accept_streams_hint": "Automatycznie otwieraj udostępnianie ekranu, gdy ktoś zaczyna streamować. Wyłącz, aby dołączać ręcznie.",
+      "notifications_hint": "Dźwięki ogólnych wiadomości (domyślnie wyłączone). @Wzmianki, odpowiedzi i wiadomości prywatne zawsze powiadamiają.",
+      "mute_server": "Wycisz ten serwer",
+      "mute_server_hint": "Wyłącz wszystkie powiadomienia, dźwięki i odznakę na pasku zadań z tego serwera.",
+      "direct_messages": "Wiadomości prywatne",
+      "auto_accept_streams": "Automatyczne odtwarzanie streamów",
+      "auto_accept_streams_hint": "Automatycznie odtwarzaj udostępnianie ekranu, gdy ktoś zaczyna streamować. Wyłącz, aby dołączać ręcznie.",
       "volume": "Głośność",
       "messages": "Wiadomości",
       "msg_sent": "Wysłana wiadomość",
@@ -729,7 +775,9 @@
       "voice_action_cues": "Sygnały wyciszenia / PTT",
       "voice_action_cues_hint": "Odtwarza krótkie dźwięki podczas wyciszania, wyłączania wyciszenia, ogłuszenia lub używania push-to-talk w Haven Desktop.",
       "sound_manager_btn": "Menedżer dźwięków",
-      "sound_manager_hint": "Przeglądaj dźwięki, przypisuj do zdarzeń, ustawiaj skróty klawiszowe"
+      "sound_manager_hint": "Przeglądaj dźwięki, przypisuj do zdarzeń, ustawiaj skróty klawiszowe",
+      "join_vol": "Głośność dołączenia",
+      "leave_vol": "Głośność wyjścia"
     },
     "push_section": {
       "title": "Powiadomienia push",
@@ -742,7 +790,9 @@
       "hint": "Wrzuć pliki <code>.plugin.js</code> do folderu <code>plugins/</code>, pliki <code>.theme.css</code> do folderu <code>themes/</code>, a następnie odśwież.",
       "refresh_btn": "Odśwież",
       "plugins_label": "Wtyczki",
-      "themes_label": "Motywy"
+      "themes_label": "Motywy",
+      "no_plugins": "Nie znaleziono wtyczek. Wrzuć pliki <code>.plugin.js</code> do folderu <code>plugins/</code>.",
+      "no_themes": "Nie znaleziono motywów. Wrzuć pliki <code>.theme.css</code> do folderu <code>themes/</code>."
     },
     "password_section": {
       "title": "Hasło",
@@ -819,7 +869,10 @@
       "ptt_toggle": "(przełącz)",
       "not_set": "Nieustawiony",
       "change_btn": "Zmień",
-      "clear_btn": "Wyczyść"
+      "clear_btn": "Wyczyść",
+      "ptt_hold": "przytrzymaj",
+      "ptt_toggle_mode": "przełącz",
+      "binding_hint": "Pojedyncze modyfikatory (Alt / Ctrl / Shift) i dodatkowe przyciski myszy (Mouse4 / Mouse5) można przypisać tutaj. Niektóre skróty wymagają nowszej wersji Haven Desktop, aby działały na poziomie systemu."
     },
     "desktop_app_section": {
       "title": "Aplikacja desktopowa",
@@ -831,7 +884,9 @@
       "minimize_to_tray": "Minimalizuj do zasobnika przy zamknięciu",
       "minimize_to_tray_hint": "Zamknięcie okna ukrywa Haven w zasobniku systemowym zamiast zamykać.",
       "force_sdr": "Wymuś kolory SDR (sRGB)",
-      "force_sdr_hint": "Napraw wyblakłe lub przesycone kolory na monitorach HDR. Wymaga ponownego uruchomienia."
+      "force_sdr_hint": "Napraw wyblakłe lub przesycone kolory na monitorach HDR. Wymaga ponownego uruchomienia.",
+      "hide_menu_bar": "Ukryj pasek menu",
+      "hide_menu_bar_hint": "Ukryj pasek File / Edit / View / Window / Help. Naciśnij Alt, aby tymczasowo go pokazać."
     },
     "admin": {
       "title": "Ustawienia serwera",
@@ -883,11 +938,24 @@
       "roles_title": "Zarządzanie rolami",
       "manage_roles_btn": "Zarządzaj rolami",
       "reset_roles_btn": "Przywróć domyślne",
+      "role_icon_group": "Widoczność ikon ról",
+      "role_icon_sidebar": "Pokazuj ikony ról na pasku bocznym",
+      "role_icon_chat": "Pokazuj ikony ról na czacie",
+      "role_icon_after_name": "Pokazuj ikony ról za nazwą użytkownika",
+      "role_icon_hint": "Określa, gdzie pojawiają się ikony ról. „Za nazwą użytkownika” przenosi ikony na prawą stronę nazwy zamiast lewej.",
       "tunnel_title": "Tunel",
       "tunnel_provider": "Dostawca",
       "tunnel_start_btn": "Uruchom tunel",
+      "tunnel_stop_btn": "Zatrzymaj tunel",
       "tunnel_inactive": "Nieaktywny",
-      "bots_title": "Webhooks / Boty",
+      "tunnel_starting": "Uruchamianie…",
+      "tunnel_stopping": "Zatrzymywanie…",
+      "tunnel_sync_failed": "Synchronizacja nie powiodła się",
+      "tunnel_error": "Błąd",
+      "tunnel_status_error": "Błąd sprawdzania statusu",
+      "tunnel_active_title": "Tunel aktywny — kliknij, aby skopiować",
+      "tunnel_copied": "Skopiowano!",
+      "bots_title": "Webhooki / Boty",
       "manage_bots_btn": "Zarządzaj botami",
       "no_bots": "Brak skonfigurowanych botów",
       "bots_select_hint": "Wybierz bota do edycji lub utwórz nowy",
@@ -902,6 +970,9 @@
       "login_title_hint": "Niestandardowy tytuł wyświetlany na ekranie logowania pod logo HAVEN.",
       "server_icon_hint": "Ikona serwera (kwadratowa, maks. 2 MB)",
       "default_theme_hint": "Nowi użytkownicy widzą ten motyw przy pierwszej wizycie. Mogą wybrać własny.",
+      "default_locale": "Domyślny język",
+      "no_locale": "Automatyczne wykrywanie (przeglądarka)",
+      "default_locale_hint": "Nowi użytkownicy widzą Haven w tym języku przy pierwszej wizycie. Mogą wybrać własny.",
       "update_banner_hint": "Po włączeniu, baner \"dostępna aktualizacja\" jest wyświetlany tylko administratorom",
       "whitelist_hint": "Po włączeniu, tylko wstępnie zatwierdzone nazwy użytkowników mogą się zarejestrować",
       "invite_hint": "Jeden kod dodający ludzi do każdego kanału i podkanału na serwerze",
@@ -913,6 +984,14 @@
       "max_emoji_hint": "Maks. rozmiar przesyłania niestandardowego emoji (64–1024 KB, domyślnie 256)",
       "max_poll_hint": "Maksymalna liczba opcji odpowiedzi na ankietę (2–25, domyślnie 10)",
       "max_message_chars_hint": "Maksymalna liczba znaków na wiadomość, post lub DM (200–100000, domyślnie 2000)",
+      "connectivity_title": "Głos i łączność",
+      "connectivity_hint": "Serwery STUN/TURN umożliwiają połączenie głosowe i udostępnianie ekranu między użytkownikami w różnych sieciach. Pozostaw puste, aby użyć wbudowanej puli STUN Haven. Jeśli użytkownicy spoza sieci lokalnej utykają na „ICE: Connecting...”, ustaw własne serwery tutaj.",
+      "stun_urls": "Serwery STUN",
+      "stun_urls_hint": "Jeden URI stun: na linię (lub oddzielone przecinkami). Puste = domyślne wbudowane.",
+      "turn_url": "Serwer TURN (opcjonalnie)",
+      "turn_username": "Nazwa użytkownika TURN",
+      "turn_password": "Hasło TURN",
+      "turn_hint": "Serwer TURN przekazuje ruch dla użytkowników za restrykcyjnym NAT, którego STUN sam nie obejdzie. Potrzebny tylko wtedy, gdy po ustawieniu STUN nadal ktoś nie może się połączyć. Nazwa użytkownika i hasło dotyczą serwerów TURN ze statycznymi poświadczeniami.",
       "sounds_hint": "Prześlij pliki audio dla niestandardowych dźwięków powiadomień",
       "emojis_hint": "Prześlij obrazy dla niestandardowych emoji serwera",
       "emojis_upload_hint": "Prześlij obrazy dla niestandardowych emoji serwera (maks. 256 KB, png/gif/webp). Nazwa musi być małymi literami, bez spacji.",
@@ -1031,6 +1110,10 @@
         "name": "Nazwa",
         "level": "Poziom (1-99)",
         "color": "Kolor",
+        "icon": "Ikona roli",
+        "icon_hint": "Ikona wyświetlana obok nazwy roli (automatycznie skalowana do 16×16). Maks. 512 KB.",
+        "icon_none": "Brak",
+        "icon_too_large": "Ikona musi mieć mniej niż 512 KB",
         "auto_assign": "Automatyczne przypisywanie nowym członkom",
         "auto_assign_hint": "Nowi użytkownicy automatycznie otrzymają tę rolę po rejestracji lub dołączeniu do kanału.",
         "channel_access": "Dostęp do kanałów",
@@ -1057,7 +1140,160 @@
       "roles_pending_remove": "Oczekuje na usunięcie",
       "roles_remove": "Usuń",
       "roles_select_to_add": "-- Wybierz rolę do dodania --",
-      "roles_undo": "Cofnij"
+      "roles_undo": "Cofnij",
+      "update_title": "Aktualizacje serwera",
+      "update_hint": "Sprawdź nowe wydania Haven i zastosuj je na miejscu. Serwer automatycznie utworzy kopię zapasową przed aktualizacją i uruchomi się ponownie.",
+      "update_check_btn": "Sprawdź aktualizacje",
+      "update_run_btn": "Aktualizuj teraz",
+      "admin_pw_reset_label": "Zezwól administratorom na reset hasła",
+      "admin_pw_reset_hint": "⚠️ Po włączeniu administratorzy mogą resetować hasła użytkowników. Reset usuwa też historię zaszyfrowanych wiadomości prywatnych tej osoby.",
+      "view_ip_bans_btn": "Wyświetl bany IP",
+      "backup_title": "Kopia zapasowa serwera",
+      "backup_hint": "Pobierz kopię zapasową tego serwera lub przywróć z poprzedniej kopii. Przydatne bez dostępu do powłoki na hoście.",
+      "backup_download_label": "Pobierz kopię zapasową",
+      "backup_inc_channels": "Kanały i role",
+      "backup_inc_users": "Użytkownicy (bez haseł / 2FA / e-maili)",
+      "backup_inc_settings": "Ustawienia serwera",
+      "backup_inc_messages": "Wiadomości (historia czatu)",
+      "backup_inc_dms": "Wiadomości prywatne",
+      "backup_inc_dms_hint": "(zaszyfrowany tekst E2E; tylko posiadacze oryginalnych kluczy mogą odczytać)",
+      "backup_inc_files": "Przesłane pliki",
+      "backup_download_btn": "Pobierz kopię zapasową",
+      "backup_select_all": "Zaznacz wszystko",
+      "backup_select_none": "Wyczyść",
+      "backup_modes_hint": "Wybierz, co uwzględnić. Wiadomości i pliki mogą znacznie powiększyć kopię; same kanały / użytkownicy / ustawienia są zwykle małe. Hasła, sekrety 2FA i e-maile nigdy nie są eksportowane.",
+      "backup_restore_label": "Przywróć z kopii zapasowej",
+      "backup_restore_btn": "Przywróć",
+      "backup_restore_warning": "<strong>Ostrzeżenie:</strong> Przywracanie nadpisuje bieżące dane serwera. Serwer uruchomi się ponownie automatycznie — hosting musi obsługiwać auto-restart (Docker, systemd, usługa instalatora Haven itd.). Poprzednia baza jest zachowana jako <code>haven.db.pre-restore</code> na jeden cykl.",
+      "auto_backup_label": "Automatyczne kopie zapasowe",
+      "auto_backup_enable": "Włącz zaplanowane kopie",
+      "auto_backup_interval": "Interwał",
+      "auto_backup_retention": "Zachowaj ostatnie N kopii",
+      "auto_backup_sections_label": "Uwzględnij w zaplanowanych kopiach:",
+      "auto_backup_save": "Zapisz harmonogram",
+      "auto_backup_run_now": "Uruchom teraz",
+      "auto_backup_refresh": "Odśwież listę",
+      "auto_backup_hint": "Auto-kopie są zapisywane w katalogu danych serwera i przycinane do liczby retencji. Używają tego samego formatu co ręczne pobieranie, więc możesz przywrócić którąkolwiek powyżej.",
+      "max_sticker": "Maks. rozmiar pliku naklejki (KB)",
+      "max_sticker_hint": "Maks. rozmiar przesyłanej naklejki (256–10240 KB, domyślnie 1024 / 1 MB). Zwiększ, aby zezwolić na większe naklejki GIF.",
+      "session_duration": "Czas trwania sesji logowania",
+      "session_duration_never": "Nigdy nie wygasa (zalecane)",
+      "session_duration_1": "1 dzień",
+      "session_duration_7": "7 dni",
+      "session_duration_30": "30 dni",
+      "session_duration_90": "90 dni",
+      "session_duration_365": "365 dni",
+      "session_duration_hint": "Jak długo token logowania pozostaje ważny, zanim użytkownicy muszą się zalogować ponownie. „Nigdy nie wygasa” utrzymuje zalogowanie do wylogowania lub zmiany hasła. Dotyczy tylko nowych logowań; istniejące tokeny zachowują pierwotny termin ważności.",
+      "no_banner": "Brak banera",
+      "server_banner_label": "Baner serwera (szeroki, max 4 MB)",
+      "server_banner_display_hint": "Ustawienia wyświetlania banera (wysokość, przesunięcie, styl nagłówka) są w ustawieniach użytkownika.",
+      "custom_tos_title": "Niestandardowy regulamin",
+      "custom_tos_hint": "Dodaj własne warunki wyświetlane przed domyślnym regulaminem Haven na stronie logowania. Obsługuje zwykły tekst. Pozostaw puste, aby pokazać tylko domyślny regulamin Haven.",
+      "custom_tos_placeholder": "Wpisz własny regulamin...",
+      "registration_token_label": "🔑 Wymagaj tokenu zaproszenia",
+      "registration_token_hint": "Po włączeniu każdy rejestrujący się musi podać token poniżej. Działa razem z whitelistą (obie kontrole muszą przejść) lub samodzielnie.",
+      "registration_token_generate": "Generuj / wylosuj ponownie",
+      "registration_token_clear": "Wyczyść",
+      "registration_token_copy": "Kopiuj token",
+      "vanity_invite_label": "Własny link zaproszenia",
+      "vanity_invite_placeholder": "moj-serwer",
+      "vanity_invite_hint": "Własny link zaproszenia (3–32 znaki: litery, cyfry, myślniki, podkreślenia). Dołączenie przez <code>/invite/moj-serwer</code>",
+      "default_join_channels_title": "📋 Domyślne kanały dla zaproszonych",
+      "default_join_channels_hint": "Wybierz publiczne kanały, do których trafiają osoby używające kodu zaproszenia lub własnego linku zaproszenia. Kanały prywatne <strong>nigdy</strong> nie są dodawane automatycznie. Zaznacz wszystko, aby przyznać dostęp do wszystkich publicznych kanałów.",
+      "invite_links_title": "🔗 Linki zaproszeń",
+      "invite_links_hint": "Linki do udostępniania, które od razu wrzucają ludzi na wybrane kanały — bez wpisywania kodu. Każdy link można wyłączyć, ograniczyć liczbą osób lub ustawić datę wygaśnięcia.",
+      "invite_links_manage_btn": "Zarządzaj linkami zaproszeń",
+      "auto_backup_none": "Brak automatycznych kopii.",
+      "auto_backup_interval_6h": "Co 6 godzin",
+      "auto_backup_interval_12h": "Co 12 godzin",
+      "auto_backup_interval_daily": "Codziennie",
+      "auto_backup_interval_weekly": "Co tydzień",
+      "auto_backup_interval_monthly": "Co miesiąc (~30 dni)",
+      "backup_inc_dms_short": "(zaszyfrowany tekst E2E)",
+      "audit_log_title": "Dziennik audytu",
+      "audit_log_hint": "Śledź działania administratorów i moderatorów: zmiany kanałów, aktualizacje ról, bany, wyrzucenia, ustawienia serwera i więcej.",
+      "audit_log_btn": "Wyświetl dziennik audytu",
+      "appearance_group": "Wygląd i powitanie",
+      "welcome_message_label": "Wiadomość powitalna",
+      "welcome_message_placeholder": "np. Witamy {user}!",
+      "welcome_message_hint": "Wyświetlana, gdy nowy użytkownik dołącza do kanału. Użyj <code>{user}</code> dla nazwy użytkownika. Pozostaw puste, aby wyłączyć.",
+      "custom_themes_label": "Niestandardowe motywy",
+      "custom_themes_hint": "Wrzuć pliki <code>.theme.css</code> do folderu <code>themes/</code>, a następnie zaznacz te, które mają być widoczne w selektorze motywów dla wszystkich użytkowników.",
+      "custom_themes_empty": "Nie znaleziono motywów. Dodaj pliki <code>.theme.css</code> do folderu <code>themes/</code> i odśwież.",
+      "guest_title": "Dołącz jako gość",
+      "guest_hint": "Pokaż przycisk „Dołącz jako gość” na stronie logowania. Goście wybierają nazwę użytkownika, otrzymują tymczasowe konto bez hasła i widzą tylko kanały z białej listy poniżej. Goście nie mogą pisać DM, a konto jest usuwane po rozłączeniu (nazwa użytkownika zwalniana).",
+      "guest_allow": "Zezwól na dołączanie jako gość",
+      "guest_login_enabled": "Dołączanie jako gość włączone",
+      "guest_login_disabled": "Dołączanie jako gość wyłączone",
+      "guest_channels_title": "Kanały dostępne dla gości",
+      "guest_channels_hint": "Wybierz kanały, które goście mogą widzieć i na których mogą pisać. Bez wyboru przycisk Gość będzie mało użyteczny. DM nigdy nie są dostępne dla gości.",
+      "guest_select_all": "Zaznacz wszystko",
+      "guest_select_none": "Odznacz wszystko",
+      "guest_save": "Zapisz",
+      "guest_no_channels": "Brak kanałów."
+    },
+    "tab": {
+      "user": "Użytkownik",
+      "admin": "Administrator"
+    },
+    "embed_display": {
+      "title": "Podglądy linków",
+      "off": "Wyłączone",
+      "normal": "Normalny",
+      "large": "Duży"
+    },
+    "debug_section": {
+      "title": "Debug",
+      "desc": "Eksperymentalne funkcje po stronie klienta. Nie zmieniają niczego na serwerze.",
+      "local_talk_indicator": "Lokalny wskaźnik mówienia",
+      "local_talk_indicator_hint": "Podświetlaj własny awatar w momencie przekroczenia progu mówienia przez mikrofon, zamiast czekać na echo z serwera. Domyślnie wyłączone — echo serwera jest zwykle preferowane, bo potwierdza, że dźwięk dotarł na serwer.",
+      "mute_on_join": "Zawsze dołączaj do głosu wyciszony",
+      "mute_on_join_hint": "Wymuszaj wyciszenie mikrofonu przy każdym dołączeniu do kanału głosowego. Przydatne, jeśli najpierw tylko słuchasz lub nie chcesz przypadkowo włączyć mikrofonu po dołączeniu. Możesz normalnie odwyciszyć się po wejściu.",
+      "listener_only": "Dołącz do głosu bez mikrofonu (tylko słuchanie)",
+      "listener_only_hint": "Dołączaj do kanałów głosowych bez żądania dostępu do mikrofonu. Usłyszysz wszystkich, ale nie będziesz mógł mówić. Przydatne bez mikrofonu, bez uprawnień lub gdy chcesz tylko słuchać. Haven automatycznie przełączy się w tryb tylko słuchania, jeśli mikrofonu nie da się otworzyć. (#5380)",
+      "screen_share_voice_proc": "Zastosuj przetwarzanie głosu do dźwięku udostępniania ekranu",
+      "screen_share_voice_proc_hint": "Ponownie włącz eliminację echa, tłumienie szumów i automatyczną regulację wzmocnienia dla dźwięku z udostępniania ekranu. Domyślnie wyłączone od 3.17.3, bo filtry psują muzykę i dźwięk z gier. Włącz, jeśli udostępniasz treści głosowe (lektor, podcast, spotkanie), gdzie oczyszczanie pomaga. Nie wpływa na mikrofon, który zawsze ma pełne przetwarzanie głosu.",
+      "screen_audio_webaudio": "Miksowanie Web Audio dla dźwięku udostępniania ekranu",
+      "screen_audio_webaudio_hint": "Domyślnie Haven odtwarza dźwięk udostępniania ekranu bezpośrednio przez element audio, co utrzymuje synchronizację z wideo przez TURN/relay. Włącz, aby kierować go przez miksownik Web Audio Haven — odblokowuje to wzmocnienie głośności powyżej 100%, ale może powodować szarpnięcia dźwięku i desynchronizację A/V przez relay (w sieci lokalnej jest OK). Zostaw wyłączone, jeśli dźwięk szarpie lub rozjeżdża się z obrazem. (#5426)",
+      "disable_gpu_vsync": "Wyłącz vsync GPU (poprawka Nvidia G-Sync)",
+      "disable_gpu_vsync_hint": "Obejście dla monitorów Nvidia G-Sync / VRR, gdzie Haven Desktop spada do ~5 FPS po minimalizacji lub ukryciu okna. Mówi Chromium, by nie czekał na sygnał vsync monitora przed rysowaniem klatek. Może powodować tearing na monitorach bez VRR. Wymaga restartu.",
+      "unlimit_frame_rate": "Usuń limit klatek Chromium (poprawka Nvidia G-Sync)",
+      "unlimit_frame_rate_hint": "Działa razem z przełącznikiem vsync GPU powyżej. Usuwa wewnętrzny limit klatek Chromium, który na niektórych konfiguracjach G-Sync utyka na bardzo niskiej wartości. Przydatne tylko, gdy sam vsync nie pomógł. Może zwiększyć użycie CPU/GPU. Wymaga restartu."
+    },
+    "soundboard_section": {
+      "title": "Panel dźwięków",
+      "sidebar_mode": "Tryb paska bocznego",
+      "sidebar_mode_hint": "Otwieraj panel dźwięków jako przypięty panel boczny zamiast wyskakującego okna."
+    },
+    "toolbar_section": {
+      "title": "Ikony paska narzędzi",
+      "mono": "Monochromatyczne",
+      "mono_hint": "Używaj monochromatycznych ikon na paskach narzędzi wiadomości",
+      "emoji": "Kolorowe emoji",
+      "emoji_hint": "Używaj kolorowych emoji na paskach narzędzi wiadomości",
+      "visible_slots": "Widoczne sloty przed przepełnieniem",
+      "order_label": "Kolejność slotów",
+      "reset": "Resetuj",
+      "hint": "Dotyczy pasków akcji wiadomości i wątków po najechaniu."
+    },
+    "chat_section": {
+      "title": "Czat",
+      "up_arrow_edit": "Strzałka w górę edytuje ostatnią wiadomość",
+      "up_arrow_edit_hint": "Naciśnij strzałkę w górę przy pustym polu, aby szybko edytować ostatnią wiadomość.",
+      "dm_fullscreen": "Otwieraj DM na pełnym ekranie jednym kliknięciem",
+      "dm_fullscreen_hint": "Pojedyncze kliknięcie DM otwiera go w pełnym panelu zamiast pływającego PiP. Podwójne kliknięcie otwiera PiP."
+    },
+    "statusbar_section": {
+      "title": "Pasek statusu",
+      "show": "Pokaż pasek statusu",
+      "show_hint": "Pokaż pasek statusu na dole ekranu z informacjami o serwerze, ping, kanale i użytkownikach online."
+    },
+    "score_badges_section": {
+      "title": "Odznaki wyników",
+      "hide_others": "Ukryj odznaki wyników innych graczy",
+      "hide_others_hint": "Nie pokazuj odznak 🚢 obok innych użytkowników na liście członków.",
+      "hide_own": "Ukryj moją odznakę wyniku na tym serwerze",
+      "hide_own_hint": "Inni użytkownicy (i ty) nie zobaczą twojej odznaki 🚢 nigdzie na tym serwerze, w tym w tabeli wyników."
     }
   },
   "modals": {
@@ -1181,7 +1417,10 @@
       "display_name_placeholder": "Nowa wyświetlana nazwa...",
       "bio_label": "O mnie",
       "bio_max": "(maks. 190 znaków)",
-      "bio_placeholder": "Opowiedz coś o sobie…"
+      "bio_placeholder": "Opowiedz coś o sobie…",
+      "personas_title": "👥 Persony",
+      "add_persona": "+ Dodaj personę",
+      "personas_hint": "Wpisz <code>::Nazwa twoja wiadomość</code> na czacie, aby wysłać jako tę personę (lub wybierz z autouzupełniania po wpisaniu <code>::</code>). Twoje prawdziwe konto pozostaje powiązane do moderacji."
     },
     "admin_action": {
       "title": "Moderuj użytkownika",
@@ -1200,7 +1439,13 @@
       "desc_kick": "Ten użytkownik zostanie usunięty z bieżącego kanału.",
       "desc_ban": "Ten użytkownik zostanie trwale zbanowany do momentu odbanowania.",
       "desc_mute": "Ten użytkownik nie będzie mógł wysyłać wiadomości przez określony czas.",
-      "desc_delete_user": "Spowoduje to trwałe usunięcie konta tego użytkownika i zwolnienie jego nazwy użytkownika."
+      "desc_delete_user": "Spowoduje to trwałe usunięcie konta tego użytkownika i zwolnienie jego nazwy użytkownika.",
+      "ban_ip_label": "Zablokuj też ostatnie adresy IP",
+      "ban_ip_hint": "Blokuje do 5 ostatnio widzianych adresów IP tego użytkownika. Uwaga: blokada IP może dotknąć innych użytkowników w tej samej sieci (CGNAT, VPN, szkoła/praca). Wymaga uprawnienia „ban_ip”.",
+      "purge_label": "Zastąp wiadomości tekstem zastępczym",
+      "purge_message_label": "Tekst zastępczy (opcjonalnie)",
+      "purge_message_placeholder": "Użytkownik zbanowany.",
+      "purge_hint": "Zastępuje wiadomości użytkownika tekstem zastępczym zamiast je usuwać. Domyślnie: „Użytkownik zbanowany.”"
     },
     "organize": {
       "title": "Organizuj",
@@ -1272,7 +1517,7 @@
       "create_btn": "Utwórz"
     },
     "webhook": {
-      "title": "Webhooks",
+      "title": "Webhooki",
       "name_label": "Nazwa nowego webhooka",
       "name_placeholder": "Mój bot",
       "create_btn": "Utwórz",
@@ -1438,7 +1683,8 @@
       "scope_label": "Zakres",
       "scope_hint": "Zakres serwera dotyczy wszystkich kanałów. Zakres kanału dotyczy tylko wybranego kanału.",
       "server_wide": "🌐 Cały serwer",
-      "assign_btn": "Przypisz"
+      "assign_btn": "Przypisz",
+      "role_hint_multi": "Użytkownik może posiadać wiele ról. Efektywne uprawnienia stanowią sumę wszystkich posiadanych ról, a kolor odznaki pochodzi z najwyższej roli."
     },
     "role_assign_center": {
       "title": "Przypisywanie ról",
@@ -1540,8 +1786,24 @@
       "no_stickers": "Brak przesłanych naklejek"
     },
     "hidden_channels": {
-      "title": "Hidden Channels",
-      "desc": "Hidden channels are removed from your sidebar but you still have full access to them. Unhide one to bring it back."
+      "title": "Ukryte kanały",
+      "desc": "Ukryte kanały znikają z paska bocznego, ale nadal masz do nich pełny dostęp. Przywróć kanał, aby pojawił się ponownie na liście."
+    },
+    "audit_log": {
+      "title": "Dziennik audytu",
+      "desc": "Rejestr działań administratorów i moderatorów na tym serwerze.",
+      "filter_action": "Akcja:",
+      "filter_actor": "Wykonawca:",
+      "refresh": "Odśwież",
+      "export": "Eksportuj JSON",
+      "loading": "Ładowanie...",
+      "load_more": "Załaduj 50 więcej"
+    },
+    "ip_bans": {
+      "title": "Zbanowane adresy IP",
+      "ip_placeholder": "Adres IP (np. 203.0.113.42)",
+      "reason_placeholder": "Powód (opcjonalnie)",
+      "add_btn": "Zablokuj IP"
     }
   },
   "context_menu": {
@@ -1559,15 +1821,17 @@
       "promote": "Promuj do kanału",
       "functions": "Funkcje kanału",
       "roles": "Role",
-      "webhooks": "Webhooks",
+      "webhooks": "Webhooki",
       "delete": "Usuń kanał",
-      "hide": "Hide Channel"
+      "hide": "Ukryj kanał",
+      "mark_read": "Oznacz jako przeczytane"
     },
     "dm": {
       "mute": "Wycisz wiadomość prywatną",
       "unmute": "Odcisz wiadomość prywatną",
       "copy_link": "Kopiuj link do wiadomości prywatnej",
-      "delete": "Usuń wiadomość prywatną"
+      "delete": "Usuń wiadomość prywatną",
+      "mark_read": "Oznacz jako przeczytane"
     }
   },
   "channel_functions": {
@@ -1581,6 +1845,8 @@
     "music_hint": "Zezwól na Słuchanie razem / odtwarzanie muzyki (wymaga czatu głosowego)",
     "media": "Media",
     "media_hint": "Zezwól na przesyłanie obrazów, filmów i plików na tym kanale",
+    "soundboard": "Panel dźwięków",
+    "soundboard_hint": "Zezwól na panel dźwięków na tym kanale głosowym",
     "slow_mode": "Tryb wolny",
     "slow_mode_hint": "Wymagaj czasu oczekiwania między wiadomościami (0 = wyłączony)",
     "cleanup_guard": "Ochrona przed czyszczeniem",
@@ -1602,7 +1868,12 @@
     "afk_sub": "Podkanał AFK",
     "afk_sub_hint": "Wyznacz podkanał jako kanał głosowy AFK — nieaktywni użytkownicy są tu przenoszeni",
     "afk_timeout": "Limit czasu AFK",
-    "afk_timeout_hint": "Minuty bezczynności głosowej przed przeniesieniem do podkanału AFK (0 = wyłączony)"
+    "afk_timeout_hint": "Minuty bezczynności głosowej przed przeniesieniem do podkanału AFK (0 = wyłączony)",
+    "default_role": "Domyślna rola",
+    "default_role_hint": "Automatycznie przypisuj tę rolę (w zakresie tego kanału) każdemu obecnemu i przyszłemu członkowi",
+    "none": "Brak",
+    "read_only": "Tylko do odczytu",
+    "read_only_hint": "Ustaw kanał jako tylko do odczytu — pisać mogą tylko użytkownicy z uprawnieniem nadpisania trybu tylko do odczytu"
   },
   "confirm": {
     "delete_channel": "Usunąć ten kanał?\nWszystkie wiadomości zostaną trwale utracone.",
@@ -1682,5 +1953,24 @@
   "messages": {
     "burn_reveal": "Dotknij, aby wyświetlić",
     "burn_done": "Wiadomość zniszczona"
+  },
+  "media_gallery": {
+    "title": "Pliki i media",
+    "photos": "Zdjęcia",
+    "videos": "Filmy",
+    "audio": "Audio",
+    "files": "Pliki",
+    "links": "Linki",
+    "sort_by": "Sortuj według",
+    "sort_newest": "Najnowsze pierwsze",
+    "sort_oldest": "Najstarsze pierwsze",
+    "sort_largest": "Największe pierwsze",
+    "sort_smallest": "Najmniejsze pierwsze",
+    "sort_name_az": "Nazwa A→Z",
+    "sort_name_za": "Nazwa Z→A",
+    "select": "Zaznacz",
+    "select_all": "Zaznacz wszystko",
+    "delete_selected": "Usuń zaznaczone",
+    "loading": "Ładowanie…"
   }
 }
